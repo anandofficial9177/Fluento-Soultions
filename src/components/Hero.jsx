@@ -58,7 +58,7 @@ export default function Hero({ onContactClick, onDemoClick }) {
 
         {/* H1 */}
         <h1 className="hero-h1">
-          <span className="line-1">Learn.</span>
+          <span className="line-1">Learn.....</span>
           <span className="line-2">Lead.</span>
           <span className="line-3">Launch.</span>
         </h1>
