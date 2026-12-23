@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free consultation | Fluento</title>
+<meta name="description" content="Tell us about your team and training goals. The first consultation is free and we reply within 4 business hours.">
+<meta property="og:title" content="Book a free consultation | Fluento">
+<meta property="og:description" content="Tell us about your team and training goals. The first consultation is free and we reply within 4 business hours.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fluentolearningsolutions.com/img/share.jpg">
+<meta name="theme-color" content="#1c212a">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Recursive:wght@400..700&family=Shantell+Sans:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="index.html"><img src="img/logo-ink.png" alt="Fluento Learning Solutions, home" width="560" height="122"></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="programs.html">Programs</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="about.html">About</a>
+    <a href="about.html#experts">Experts</a>
+    <a class="btn" href="contact.html" aria-current="page">Book a consultation</a>
+  </nav>
+</header>
+<main id="main">
+<section class="contact contact-page">
+  <div>
+    <h1>Let’s talk about your team</h1>
+    <p>Tell us what you want to improve. The first consultation is free.</p>
+    <p>Prefer email?<br><a href="mailto:fluentolearningsolutions@gmail.com">fluentolearningsolutions@gmail.com</a></p>
+    <h2>What happens next</h2>
+    <ol class="next">
+      <li>We reply within 4 business hours.</li>
+      <li>We schedule your free discovery call.</li>
+      <li>You receive a plan tailored to your team.</li>
+    </ol>
+  </div>
+  <div class="formbox">
+  <p class="say">Three fields are enough <svg class="mark draw down" viewBox="0 0 80 110" aria-hidden="true"><path pathLength="1" d="M14 6 C58 20 64 56 44 98"/><path pathLength="1" d="M24 78 L43 100 L64 80"/></svg></p>
+  <form id="form" novalidate>
+    <div><label for="name">Full name</label><input id="name" autocomplete="name" required></div>
+    <div><label for="company">Company or institution</label><input id="company" autocomplete="organization" required></div>
+    <div><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required></div>
+    <div><label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel"></div>
+    <fieldset class="wide"><legend>Which programs interest you? (optional)</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="need" id="need-leadership" value="Leadership Development Lab"><span>Leadership Development Lab</span></label>
+        <label><input type="checkbox" name="need" id="need-communication" value="Executive Communication &amp; Strategic Influence"><span>Executive Communication &amp; Strategic Influence</span></label>
+        <label><input type="checkbox" name="need" id="need-ai" value="AI Ready Workforce"><span>AI Ready Workforce</span></label>
+        <label><input type="checkbox" name="need" id="need-organization" value="Organizational Excellence &amp; Innovation"><span>Organizational Excellence &amp; Innovation</span></label>
+        <label><input type="checkbox" name="need" id="need-custom" value="Custom / Blended Program"><span>Custom or blended program</span></label>
+      </div></fieldset>
+    <div class="wide"><label for="size">Team size (optional)</label><select id="size"><option value="">Choose a size</option><option>1–10 Employees</option><option>11–25 Employees</option><option>26–50 Employees</option><option>51–100 Employees</option><option>100–500 Employees</option><option>500+ Employees</option></select></div>
+    <div class="wide"><label for="goals">What would you like to improve? (optional)</label><textarea id="goals" rows="4"></textarea></div>
+    <div class="wide"><button class="btn" id="send">Request a consultation</button><p id="note" role="alert"></p></div>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden><h2>Thank you, we’ve received your request</h2><p>We’ll reply within 4 business hours to schedule your free consultation.</p><a href="programs.html">Look through the programs</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="brand"><img src="img/logo-white.png" alt="Fluento Learning Solutions" width="560" height="122"><p>Learn. Lead. Launch.</p><p>Corporate learning for organizations worldwide, in person and online.</p></div>
+  <nav aria-label="Programs"><h2>Programs</h2><a href="leadership-development-lab.html">Leadership Development Lab</a><a href="executive-communication.html">Executive Communication &amp; Strategic Influence</a><a href="ai-ready-workforce.html">AI Ready Workforce</a><a href="organizational-excellence.html">Organizational Excellence &amp; Innovation</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="index.html">Home</a><a href="how-we-work.html">How we work</a><a href="about.html">About</a><a href="about.html#experts">Experts</a><a href="contact.html">Contact</a></nav>
+  <div><h2>Write to us</h2><a href="mailto:fluentolearningsolutions@gmail.com">fluentolearningsolutions@gmail.com</a></div>
+  <p class="legal">© 2026 Fluento Learning Solutions</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
