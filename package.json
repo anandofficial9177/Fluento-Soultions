@@ -1,0 +1,13 @@
+{
+  "name": "fluento-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FLUENTO Learning Solutions website (static HTML, CSS and JavaScript)",
+  "scripts": {
+    "dev": "vite --port 5173 --open",
+    "start": "vite --port 5173 --open"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}
