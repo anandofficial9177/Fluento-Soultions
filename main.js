@@ -37,6 +37,22 @@ if (motion) {
   document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
 }
 
+// ---- Ambient background videos: load when near view, pause when off-screen ----
+{
+  const vids = document.querySelectorAll('.bgvid video');
+  if (motion && vids.length) {
+    const watch = new IntersectionObserver(list => {
+      for (const { isIntersecting, target: v } of list) {
+        if (isIntersecting) {
+          if (!v.src) v.src = v.dataset.src;
+          v.play().catch(() => {});
+        } else v.pause();
+      }
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(v => watch.observe(v));
+  }
+}
+
 // ---- Program finder ----
 const signs = [...document.querySelectorAll('[data-program]')];
 const choose = picked => {
