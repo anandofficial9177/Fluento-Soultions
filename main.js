@@ -156,4 +156,139 @@ if (form) {
     }
   });
 }
+
+// ---- Custom dropdowns: animated menus for every <select> and the program picker ----
+{
+  const all = [];
+  const closeAll = except => all.forEach(d => d !== except && d.close());
+  // Menus always open downward; if the page has no room below, scroll gently so the whole menu shows.
+  const place = wrap => setTimeout(() => {
+    const r = wrap.querySelector('.dd-panel').getBoundingClientRect();
+    const over = r.bottom + 16 - innerHeight;
+    if (over > 0) scrollBy({ top: over, behavior: motion ? 'smooth' : 'auto' });
+  }, 40);
+  const chev = '<svg class="dd-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const tick = '<svg class="dd-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // Single selects: the native <select> stays in the form (hidden) and keeps the value.
+  document.querySelectorAll('select:not([multiple])').forEach((sel, n) => {
+    const id = sel.id || 'dd' + n;
+    const wrap = document.createElement('div');
+    wrap.className = 'dd dd-single';
+    sel.before(wrap);
+    sel.classList.add('dd-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    const label = document.querySelector(`label[for="${sel.id}"]`);
+    if (label) { label.id ||= id + '-label'; label.htmlFor = id + '-btn'; }
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dd-btn'; btn.id = id + '-btn';
+    btn.setAttribute('role', 'combobox'); btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id + '-list');
+    if (label) btn.setAttribute('aria-labelledby', label.id + ' ' + id + '-value');
+    btn.innerHTML = `<span class="dd-value" id="${id}-value"></span>${chev}`;
+    const panel = document.createElement('div');
+    panel.className = 'dd-panel';
+    const list = document.createElement('ul');
+    list.className = 'dd-list'; list.id = id + '-list'; list.tabIndex = -1;
+    list.setAttribute('role', 'listbox');
+    if (label) list.setAttribute('aria-labelledby', label.id);
+    const opts = [...sel.options];
+    opts.forEach((o, i) => {
+      const li = document.createElement('li');
+      li.className = 'dd-opt'; li.id = `${id}-o${i}`; li.style.setProperty('--i', i);
+      li.setAttribute('role', 'option');
+      li.innerHTML = '<span></span>' + tick;
+      li.firstChild.textContent = o.textContent;
+      if (!o.value) li.hidden = true; // the "Choose…" placeholder only shows in the button
+      li.addEventListener('click', () => { choose(i); close(true); });
+      li.addEventListener('pointermove', () => activate(i, false));
+      list.append(li);
+    });
+    panel.append(list);
+    wrap.append(btn, panel, sel);
+    const items = [...list.children];
+    const visible = () => items.filter(li => !li.hidden);
+    let active = -1;
+    const render = () => {
+      const o = sel.options[sel.selectedIndex];
+      const v = btn.firstChild;
+      v.textContent = o ? o.textContent : '';
+      v.classList.toggle('empty', !sel.value);
+      items.forEach((li, i) => li.setAttribute('aria-selected', i === sel.selectedIndex));
+    };
+    const activate = (i, scroll = true) => {
+      active = i;
+      items.forEach((li, k) => li.classList.toggle('active', k === i));
+      if (i >= 0) { list.setAttribute('aria-activedescendant', items[i].id); if (scroll) items[i].scrollIntoView({ block: 'nearest' }); }
+    };
+    const choose = i => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); };
+    const open = () => {
+      closeAll(api); place(wrap);
+      wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+      activate(sel.value ? sel.selectedIndex : items.indexOf(visible()[0]));
+      list.focus({ preventScroll: true });
+    };
+    const close = (focus) => {
+      if (!wrap.classList.contains('open')) return;
+      wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+      if (focus) btn.focus();
+    };
+    const api = { close: () => close(false), wrap };
+    all.push(api);
+    btn.addEventListener('click', () => wrap.classList.contains('open') ? close(true) : open());
+    btn.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); } });
+    let typed = '', typedAt = 0;
+    list.addEventListener('keydown', e => {
+      const vis = visible(), pos = vis.indexOf(items[active]);
+      const go = k => activate(items.indexOf(vis[Math.max(0, Math.min(vis.length - 1, k))]));
+      if (e.key === 'ArrowDown') go(pos + 1);
+      else if (e.key === 'ArrowUp') go(pos - 1);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(vis.length - 1);
+      else if (e.key === 'Enter' || e.key === ' ') { if (active >= 0) choose(active); close(true); }
+      else if (e.key === 'Escape') close(true);
+      else if (e.key === 'Tab') { close(false); return; }
+      else if (e.key.length === 1) {
+        typed = (performance.now() - typedAt > 700 ? '' : typed) + e.key.toLowerCase(); typedAt = performance.now();
+        const hit = vis.find(li => li.textContent.toLowerCase().startsWith(typed));
+        if (hit) activate(items.indexOf(hit));
+      } else return;
+      e.preventDefault();
+    });
+    sel.addEventListener('change', render);
+    render();
+  });
+
+  // Multi select (program picker): real checkboxes inside an animated panel.
+  document.querySelectorAll('.dd-multi').forEach(wrap => {
+    const btn = wrap.querySelector('.dd-btn'), value = wrap.querySelector('.dd-value'), count = wrap.querySelector('.dd-count');
+    const boxes = [...wrap.querySelectorAll('input[type=checkbox]')];
+    const render = () => {
+      const on = boxes.filter(b => b.checked).map(b => b.closest('label').querySelector('span:last-child').textContent);
+      value.textContent = on.length ? on.join(', ') : value.dataset.empty;
+      value.classList.toggle('empty', !on.length);
+      count.hidden = on.length < 2;
+      count.textContent = on.length;
+    };
+    const open = () => { closeAll(api); place(wrap); wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => boxes[0].focus({ preventScroll: true }), 60); };
+    const close = focus => { if (!wrap.classList.contains('open')) return; wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (focus) btn.focus(); };
+    const api = { close: () => close(false), wrap };
+    all.push(api);
+    btn.addEventListener('click', () => wrap.classList.contains('open') ? close(true) : open());
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(); } });
+    wrap.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      const i = boxes.indexOf(document.activeElement);
+      if (i >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); boxes[(i + (e.key === 'ArrowDown' ? 1 : boxes.length - 1)) % boxes.length].focus(); }
+    });
+    wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget) && e.relatedTarget) close(false); });
+    boxes.forEach(b => b.addEventListener('change', render));
+    wrap.querySelector('.dd-clear').addEventListener('click', () => { boxes.forEach(b => b.checked = false); render(); boxes[0].focus(); });
+    wrap.querySelector('.dd-done').addEventListener('click', () => close(true));
+    render();
+  });
+
+  document.addEventListener('pointerdown', e => all.forEach(d => !d.wrap.contains(e.target) && d.close()));
+}
 }

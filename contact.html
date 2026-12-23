@@ -52,13 +52,17 @@
     <div><label for="company">Company or institution</label><input id="company" autocomplete="organization" required></div>
     <div><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required></div>
     <div><label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel"></div>
-    <fieldset class="wide"><legend>Which programs interest you? (optional)</legend>
-      <div class="chips">
-        <label><input type="checkbox" name="need" id="need-leadership" value="Leadership Development Lab"><span>Leadership Development Lab</span></label>
-        <label><input type="checkbox" name="need" id="need-communication" value="Executive Communication &amp; Strategic Influence"><span>Executive Communication &amp; Strategic Influence</span></label>
-        <label><input type="checkbox" name="need" id="need-ai" value="AI Ready Workforce"><span>AI Ready Workforce</span></label>
-        <label><input type="checkbox" name="need" id="need-organization" value="Organizational Excellence &amp; Innovation"><span>Organizational Excellence &amp; Innovation</span></label>
-        <label><input type="checkbox" name="need" id="need-custom" value="Custom / Blended Program"><span>Custom or blended program</span></label>
+    <fieldset class="wide dd dd-multi" id="need-dd"><legend id="need-label">Which programs interest you? (optional)</legend>
+      <button type="button" class="dd-btn" id="need-btn" aria-expanded="false" aria-controls="need-panel" aria-labelledby="need-label need-value"><span class="dd-value" id="need-value" data-empty="Choose one or more programs">Choose one or more programs</span><span class="dd-count" id="need-count" hidden></span><svg class="dd-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="dd-panel" id="need-panel" role="group" aria-labelledby="need-label">
+        <div class="dd-list">
+          <label class="dd-opt" style="--i:0"><input type="checkbox" name="need" id="need-leadership" value="Leadership Development Lab"><span class="dd-box"><svg class="dd-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Leadership Development Lab</span></label>
+          <label class="dd-opt" style="--i:1"><input type="checkbox" name="need" id="need-communication" value="Executive Communication &amp; Strategic Influence"><span class="dd-box"><svg class="dd-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Executive Communication &amp; Strategic Influence</span></label>
+          <label class="dd-opt" style="--i:2"><input type="checkbox" name="need" id="need-ai" value="AI Ready Workforce"><span class="dd-box"><svg class="dd-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>AI Ready Workforce</span></label>
+          <label class="dd-opt" style="--i:3"><input type="checkbox" name="need" id="need-organization" value="Organizational Excellence &amp; Innovation"><span class="dd-box"><svg class="dd-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Organizational Excellence &amp; Innovation</span></label>
+          <label class="dd-opt" style="--i:4"><input type="checkbox" name="need" id="need-custom" value="Custom / Blended Program"><span class="dd-box"><svg class="dd-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Custom or blended program</span></label>
+        </div>
+        <div class="dd-foot"><button type="button" class="dd-clear">Clear</button><button type="button" class="dd-done">Done</button></div>
       </div></fieldset>
     <div class="wide"><label for="size">Team size (optional)</label><select id="size"><option value="">Choose a size</option><option>1–10 Employees</option><option>11–25 Employees</option><option>26–50 Employees</option><option>51–100 Employees</option><option>100–500 Employees</option><option>500+ Employees</option></select></div>
     <div class="wide"><label for="goals">What would you like to improve? (optional)</label><textarea id="goals" rows="4"></textarea></div>
