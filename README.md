@@ -5,11 +5,11 @@ Plain HTML, CSS and JavaScript. No build step: Vercel serves the files as they a
 ## Run locally
 
 ```
-npm install
-npm run dev
+
+npm run serve   (or: npm run dev)
 ```
 
-Opens http://localhost:5173 and reloads the page whenever you save a file.
+Installs anything missing, then opens http://localhost:5173 and reloads the page whenever you save a file.
 
 ## Publish
 

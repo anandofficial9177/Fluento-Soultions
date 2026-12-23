@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "description": "FLUENTO Learning Solutions website (static HTML, CSS and JavaScript)",
   "scripts": {
+    "preserve": "npm install --no-audit --no-fund",
+    "serve": "vite --port 5173 --open",
+    "predev": "npm install --no-audit --no-fund",
     "dev": "vite --port 5173 --open",
     "start": "vite --port 5173 --open"
   },
